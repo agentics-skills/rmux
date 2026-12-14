@@ -413,7 +413,7 @@ mod fork_free {
                 }
             }
             let empty_mask = empty_signal_set()?;
-            let flags = libc::POSIX_SPAWN_SETSID
+            let flags = libc::c_int::from(libc::POSIX_SPAWN_SETSID)
                 | libc::POSIX_SPAWN_SETSIGDEF
                 | libc::POSIX_SPAWN_SETSIGMASK;
             // SAFETY: the attribute object was initialized by `new`; each setter
